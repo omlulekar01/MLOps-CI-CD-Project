@@ -1,4 +1,6 @@
+
 name: ML CI Pipeline
+
 on:
   push:
     branches:
@@ -6,20 +8,28 @@ on:
   pull_request:
     branches:
       - main
+
 jobs:
   ml-pipeline:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+
       - name: Install Dependencies
+        working-directory: ./Mlops
         run: pip install -r requirements.txt
+
       - name: Run Tests
+        working-directory: ./Mlops
         run: pytest -v
+
       - name: Train Model
+        working-directory: ./Mlops
         run: python train.py
-        
